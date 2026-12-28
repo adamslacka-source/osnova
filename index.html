@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8"><title>Osnova</title><meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="module" crossorigin src="./assets/index-BLo1CdaW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-1ilxVmpq.css">
+</head>
+<body>
+<header>
+  <h1>Osnova</h1>
+  <label>Pozemok <select id="site"></select></label>
+  <button id="draw">Nakresliť nový</button>
+  <label>Byty <select id="mix"></select></label>
+  <div id="types" role="group" aria-label="Typy domov"></div>
+  <span class="grow"></span>
+  <button id="undo" title="Ctrl+Z">Späť</button><button id="redo" title="Ctrl+Y">Znova</button>
+  <div class="seg" id="layout"><button data-l="plan">Výkres</button><button data-l="both">Oboje</button><button data-l="model">Model</button></div>
+  <button id="save">Uložiť pre ArchiCAD</button>
+</header>
+<main id="stage" data-l="both">
+  <section id="board"><div id="svg"></div>
+    <div class="tools tl"><div class="seg floors"></div></div>
+    <div class="tools tr"><button id="zin" aria-label="Priblížiť">+</button><button id="zout" aria-label="Oddialiť">−</button><button id="zhouse">Dom</button><button id="zplot">Pozemok</button></div>
+    <div id="hint" role="status" hidden></div>
+  </section>
+  <section id="model"><div id="view"></div>
+    <div class="tools tl"><div class="seg" id="views"><button data-view="axo" class="on">Zhora</button><button data-view="walk">Z ulice</button></div><div class="seg" id="cuts"></div></div>
+    <div class="tools bl sun"><label><output id="o-date"></output><input type="range" id="date" min="1" max="365" value="80" aria-label="Dátum"></label><label><output id="o-time"></output><input type="range" id="time" min="300" max="1260" step="5" value="870" aria-label="Hodina"></label></div>
+  </section>
+</main>
+<aside id="panel"><div id="status"></div><div id="housebox"></div><div id="metrics"></div><div id="limits"></div><div id="details"></div></aside>
+<footer id="strip"><div id="stripinfo"></div><div id="options"></div></footer>
+</body>
+</html>
