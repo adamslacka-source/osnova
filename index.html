@@ -2,8 +2,8 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8"><title>Osnova</title><meta name="viewport" content="width=device-width, initial-scale=1">
-  <script type="module" crossorigin src="./assets/index-DY8kp1mY.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B_uRmTNH.css">
+  <script type="module" crossorigin src="./assets/index-DLTrHfPm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DAIKqrMo.css">
 </head>
 <body>
 <header>
@@ -11,19 +11,19 @@
   <label>Pozemok <select id="site"></select></label>
   <button id="real">Skutočná parcela</button>
   <button id="draw">Nakresliť nový</button>
-  <label>Byty <select id="mix"></select></label>
-  <div class="seg" id="many" role="group" aria-label="Počet domov na pozemku"><button data-m="" class="on" aria-pressed="true">Jeden dom</button><button data-m="1" aria-pressed="false">Viac domov</button></div>
-  <div id="types" role="group" aria-label="Typy domov"></div>
+  <label class="homesonly">Byty <select id="mix"></select></label>
+  <div class="seg" id="many" role="group" aria-label="Čo stojí na pozemku"><button data-m="" class="on" aria-pressed="true">Jeden dom</button><button data-m="1" aria-pressed="false">Viac domov</button><button data-m="park" aria-pressed="false">Parkovisko</button></div>
+  <div id="types" class="homesonly" role="group" aria-label="Typy domov"></div>
   <span class="grow"></span>
   <button id="undo" title="Ctrl+Z">Späť</button><button id="redo" title="Ctrl+Y">Znova</button>
   <div class="seg" id="layout"><button data-l="plan">Výkres</button><button data-l="both">Oboje</button><button data-l="model">Model</button></div>
   <div class="menu"><button id="designs" aria-expanded="false" aria-controls="designbox">Návrhy</button><div id="designbox" hidden></div></div>
-  <button id="save">Export pre ArchiCAD</button>
+  <button id="save" class="homesonly">Export pre ArchiCAD</button>
 </header>
 <main id="stage" data-l="both">
   <section id="board"><div id="svg"></div>
     <div class="tools tl"><div class="seg floors"></div></div>
-    <div class="tools tr"><button id="zin" aria-label="Priblížiť">+</button><button id="zout" aria-label="Oddialiť">−</button><button id="zhouse">Dom</button><button id="zplot">Pozemok</button><button id="dims" aria-pressed="false" title="Rozmery miestností sa ukážu po priblížení">Kóty</button></div>
+    <div class="tools tr"><button id="zin" aria-label="Priblížiť">+</button><button id="zout" aria-label="Oddialiť">−</button><button id="zhouse" class="homesonly">Dom</button><button id="zplot">Pozemok</button><button id="dims" aria-pressed="false" title="Rozmery miestností sa ukážu po priblížení">Kóty</button></div>
     <div id="hint" role="status" hidden></div>
   </section>
   <section id="model"><div id="view"></div>
