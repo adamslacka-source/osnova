@@ -1,4 +1,4 @@
-var V=`{
+var R=`{
  "name": "Test – štvorec 40 × 30 m",
  "origin_5514": [-563000.0, -1217000.0],
  "lat_lon": [48.73, 17.03],
@@ -10,7 +10,7 @@ var V=`{
  "terrain_z": null,
  "notes": "syntetický testovací pozemok"
 }
-`,R=`# Referenčná vrstva: Neufert, Architects' Data, 4th ed. (EN) – BÝVANIE (PDF s. 148–179, tlačené s. 135–166).\r
+`,I=`# Referenčná vrstva: Neufert, Architects' Data, 4th ed. (EN) – BÝVANIE (PDF s. 148–179, tlačené s. 135–166).\r
 # Všetko status = "unverified". DE prax (MBO, WoFlV, DIN) – SK vrstva (STN 73 4301 a i.) má prednosť.\r
 \r
 # ---------------------------------------------------------------- HUSTOTA\r
@@ -688,7 +688,7 @@ status = "unverified"\r
 kind = "soft"\r
 weight = 0.6\r
 check = "table"\r
-`,I=`# Neufert 4th ed. EN – referenčná vrstva: denné svetlo, preslnenie, tienenie, odstupy (DIN 5034, MBO).\r
+`,T=`# Neufert 4th ed. EN – referenčná vrstva: denné svetlo, preslnenie, tienenie, odstupy (DIN 5034, MBO).\r
 # Status unverified. SK vrstva (STN 73 0580, STN 73 4301, vyhl. 532/2002) prepíše rovnaké id.\r
 \r
 [[rule]]\r
@@ -890,7 +890,7 @@ status = "unverified"\r
 kind = "soft"\r
 weight = 0.8\r
 check = "table"\r
-`,T=`# Neufert 4th ed. EN - referenčná vrstva: doprava (cesty, parkovanie, rampy, bicykle, MHD)\r
+`,M=`# Neufert 4th ed. EN - referenčná vrstva: doprava (cesty, parkovanie, rampy, bicykle, MHD)\r
 # Všetky hodnoty status = unverified. Hodnoty z figúr prečítané z obrazu strán.\r
 \r
 [[rule]]\r
@@ -1680,7 +1680,7 @@ status = "unverified"\r
 kind = "soft"\r
 weight = 0.5\r
 check = "table"\r
-`,M=`# Neufert 4th ed. EN – referenčná vrstva: exteriér (terén, oporné múry, chodníky, vonkajšie schody,\r
+`,W=`# Neufert 4th ed. EN – referenčná vrstva: exteriér (terén, oporné múry, chodníky, vonkajšie schody,\r
 # odvodnenie, vegetácia, jazierka). Všetko DE prax, status unverified. SK vrstva prepíše rovnaké id.\r
 \r
 # ---------------------------------------------------------------- terén / zemné práce\r
@@ -2065,7 +2065,7 @@ status = "unverified"\r
 kind = "soft"\r
 weight = 0.5\r
 check = "table"\r
-`,W=`# Neufert 4th ed.: kancelárie a výškové budovy. Referenčná vrstva, všetky hodnoty DOČASNÉ (status unverified).\r
+`,A=`# Neufert 4th ed.: kancelárie a výškové budovy. Referenčná vrstva, všetky hodnoty DOČASNÉ (status unverified).\r
 \r
 [[rule]]\r
 id = "office.gross_area_per_workstation"\r
@@ -2591,7 +2591,7 @@ status = "unverified"\r
 kind = "soft"\r
 weight = 0.5\r
 check = "table"\r
-`,A=`# Neufert 4th ed. EN -> referencna vrstva: KONSTRUKCIE (okna, dvere, schodiska, eskalatory, vytahy)\r
+`,Z=`# Neufert 4th ed. EN -> referencna vrstva: KONSTRUKCIE (okna, dvere, schodiska, eskalatory, vytahy)\r
 # Vsetky pravidla status = unverified. Tlacene cislo strany = PDF s. - 13.\r
 # Schodiskove a dopravne udaje su z nemeckej praxe (DIN 18065, MBO, EN 81) - pozri konflikty v konstrukcie.md.\r
 \r
@@ -4605,7 +4605,7 @@ status = "unverified"
 kind = "soft"
 weight = 0.4
 check = "table"
-`,Z=`# Neufert 4th ed. EN -> referencna vrstva: ZAKLADY (pristupnost, clovek, moduly a rastre)\r
+`,L=`# Neufert 4th ed. EN -> referencna vrstva: ZAKLADY (pristupnost, clovek, moduly a rastre)\r
 # Vsetky pravidla status = unverified. Tlacene cislo strany = PDF s. - 13.\r
 \r
 # ---------------------------------------------------------------- access.*\r
@@ -5359,7 +5359,7 @@ status = "unverified"\r
 kind = "soft"\r
 weight = 0.4\r
 check = "table"\r
-`,L=`# Bytový dom: trakt, únik, miestnosti, oslnenie, stúpačky. Všetky hodnoty DOČASNÉ (status unverified).\r
+`,K=`# Bytový dom: trakt, únik, miestnosti, oslnenie, stúpačky. Všetky hodnoty DOČASNÉ (status unverified).\r
 \r
 [[rule]]\r
 id = "housing.storey_height_min"\r
@@ -5605,7 +5605,7 @@ status = "unverified"\r
 kind = "soft"\r
 weight = 0.3\r
 check = "min"\r
-`,K=`# Statická doprava a napojenie. Všetky hodnoty DOČASNÉ (status unverified).
+`,J=`# Statická doprava a napojenie. Všetky hodnoty DOČASNÉ (status unverified).
 
 [[rule]]
 id = "parking.stall"
@@ -5661,7 +5661,40 @@ unit = "m"
 status = "unverified"
 kind = "hard"
 check = "min"
-`,J=`# Odstupy. Všetky hodnoty sú DOČASNÉ (status unverified) – prepísať z originálnych predpisov a ÚPN obce.
+
+[[rule]]
+id = "access.path_w"
+domain = "doprava"
+text = "Šírka chodníka ku vchodu do domu"
+source = "OVERIŤ: STN 73 6110, vyhláška 532/2002 Z. z. príloha"
+value = 1.5
+unit = "m"
+status = "unverified"
+kind = "hard"
+check = "min"
+
+[[rule]]
+id = "access.drive_w"
+domain = "doprava"
+text = "Šírka príjazdovej cesty k domu"
+source = "OVERIŤ: vyhláška 94/2004 Z. z. § 82"
+value = 3.5
+unit = "m"
+status = "unverified"
+kind = "hard"
+check = "min"
+
+[[rule]]
+id = "access.drive_distance_max"
+domain = "doprava"
+text = "Najväčšia vzdialenosť vchodu od miesta, kam príde auto"
+source = "OVERIŤ: vyhláška 94/2004 Z. z. § 82"
+value = 30.0
+unit = "m"
+status = "unverified"
+kind = "hard"
+check = "max"
+`,U=`# Odstupy. Všetky hodnoty sú DOČASNÉ (status unverified) – prepísať z originálnych predpisov a ÚPN obce.
 
 [[rule]]
 id = "setback.street"
@@ -5706,7 +5739,7 @@ unit = "m"
 status = "unverified"
 kind = "hard"
 check = "min"
-`,U=`# Katalóg schém bytov v1 (stav draft – skontroluje a schváli architekt).
+`,G=`# Katalóg schém bytov v1 (stav draft – skontroluje a schváli architekt).
 # Schéma je graf zón, nie pevný pôdorys: mokrý pás so vstupom pri jadre (stúpačky na stene jadra),
 # nočná časť k menej slnečnej fasáde, denná k slnečnejšej, medzi nimi chodba (spálne nikdy cez obývačku).
 
@@ -5813,4 +5846,4 @@ positions = ["single"]
 bedrooms = 1
 wet_band_m = 2.6
 status = "draft"
-`;function G(n,r){let o,a;try{let i,s,e,d;try{i=l(n,t.__wbindgen_malloc,t.__wbindgen_realloc),s=c,e=l(r,t.__wbindgen_malloc,t.__wbindgen_realloc),d=c}catch(h){throw e&&t.__wbindgen_free(e,d*1,1),i&&t.__wbindgen_free(i,s*1,1),h}const u=t.live_start(i,s,e,d);return o=u[0],a=u[1],g(u[0],u[1])}finally{t.__wbindgen_free(o,a,1)}}function Y(n,r){let o,a;try{const i=t.live_step(n,r);return o=i[0],a=i[1],g(i[0],i[1])}finally{t.__wbindgen_free(o,a,1)}}function $(n,r,o,a){let i,s;try{let e,d,u,h,_,w,f,x;try{e=l(n,t.__wbindgen_malloc,t.__wbindgen_realloc),d=c,u=l(r,t.__wbindgen_malloc,t.__wbindgen_realloc),h=c,_=l(o,t.__wbindgen_malloc,t.__wbindgen_realloc),w=c,f=l(a,t.__wbindgen_malloc,t.__wbindgen_realloc),x=c}catch(O){throw f&&t.__wbindgen_free(f,x*1,1),_&&t.__wbindgen_free(_,w*1,1),u&&t.__wbindgen_free(u,h*1,1),e&&t.__wbindgen_free(e,d*1,1),O}const b=t.load_project_layers(e,d,u,h,_,w,f,x);return i=b[0],s=b[1],g(b[0],b[1])}finally{t.__wbindgen_free(i,s,1)}}function Q(n){let r,o;try{const a=l(n,t.__wbindgen_malloc,t.__wbindgen_realloc),i=c,s=t.set_site(a,i);return r=s[0],o=s[1],g(s[0],s[1])}finally{t.__wbindgen_free(r,o,1)}}function X(){return{__proto__:null,"./osnova_wasm_bg.js":{__proto__:null,__wbindgen_init_externref_table:function(){const r=t.__wbindgen_externrefs;r.set(0,void 0),r.set(1024,void 0),r.set(1025,null),r.set(1026,!0),r.set(1027,!1)}}}}function g(n,r){return n=n>>>0,rn(y().subarray(n,n+r))}let v=null;function y(){return(v===null||v.byteLength===0)&&(v=new Uint8Array(t.memory.buffer)),v}function l(n,r,o){if(o===void 0){const d=p.encode(n),u=r(d.length,1)>>>0;return y().subarray(u,u+d.length).set(d),c=d.length,u}let a=n.length,i=r(a,1)>>>0;const s=y();let e=0;for(;e<a;e++){const d=n.charCodeAt(e);if(d>127)break;s[i+e]=d}if(e!==a){e!==0&&(n=n.slice(e)),i=o(i,a,a=e+n.length*3,1)>>>0;const d=y().subarray(i+e,i+a),u=p.encodeInto(n,d);e+=u.written,i=o(i,a,e,1)>>>0}return c=e,i}let N=new TextDecoder("utf-8",{ignoreBOM:!0});N.decode();const nn=2146435072;let z=0;function rn(n){return z+=n.length,z>=nn&&(N=new TextDecoder("utf-8",{ignoreBOM:!0}),N.decode(),z=n.length),N.decode(n)}const p=new TextEncoder;"encodeInto"in p||(p.encodeInto=function(n,r){const o=p.encode(n);return r.set(o),{read:n.length,written:o.length}});let c=0,t;function en(n,r){return t=n.exports,v=null,t.__wbindgen_start(),t}async function tn(n,r){if(typeof Response=="function"&&n instanceof Response){if(!n.ok)throw new Error(`failed to fetch Wasm: ${n.status} ${n.statusText} fetching '${n.url}'`);if(typeof WebAssembly.instantiateStreaming=="function")try{return await WebAssembly.instantiateStreaming(n,r)}catch(i){if(o(n.type)&&n.headers.get("Content-Type")!=="application/wasm")console.warn("`WebAssembly.instantiateStreaming` failed because your server does not serve Wasm with `application/wasm` MIME type. Falling back to `WebAssembly.instantiate` which is slower. Original error:\n",i);else throw i}const a=await n.arrayBuffer();return await WebAssembly.instantiate(a,r)}else{const a=await WebAssembly.instantiate(n,r);return a instanceof WebAssembly.Instance?{instance:a,module:n}:a}function o(a){switch(a){case"basic":case"cors":case"default":return!0}return!1}}let k;async function an(n){return t!==void 0?t:(k===void 0&&(k=on(n),k.catch(()=>{k=void 0})),k)}async function on(n){n!==void 0&&(Object.getPrototypeOf(n)===Object.prototype?{module_or_path:n}=n:console.warn("using deprecated parameters for the initialization function; pass a single object instead")),n===void 0&&(n=new URL(""+new URL("osnova_wasm_bg-DQPL0V3F.wasm",import.meta.url).href,import.meta.url));const r=X();(typeof n=="string"||typeof Request=="function"&&n instanceof Request||typeof URL=="function"&&n instanceof URL)&&(n=fetch(n));const{instance:o,module:a}=await tn(await n,r);return en(o)}const E=Object.assign({"../../data/sites/test_square.json":V}),sn=Object.assign({"../../data/rules/ref/neufert/byvanie.toml":R,"../../data/rules/ref/neufert/denne_svetlo.toml":I,"../../data/rules/ref/neufert/doprava.toml":T,"../../data/rules/ref/neufert/exterier.toml":M,"../../data/rules/ref/neufert/kancelarie.toml":W,"../../data/rules/ref/neufert/konstrukcie.toml":A,"../../data/rules/ref/neufert/obcianska_vybavenost.toml":C,"../../data/rules/ref/neufert/poziar.toml":H,"../../data/rules/ref/neufert/ubytovanie.toml":B,"../../data/rules/ref/neufert/zaklady.toml":Z,"../../data/rules/ref/neufert/zasobovanie.toml":q}),dn=Object.assign({"../../data/rules/sk/bytovy_dom.toml":L,"../../data/rules/sk/doprava.toml":K,"../../data/rules/sk/odstupy.toml":J}),un=Object.assign({"../../data/catalog/units/byty_v1.toml":U}),j=n=>Object.keys(n).sort().map(r=>n[r]);function cn(){return Object.keys(E).map(n=>n.split("/").pop().replace(".json","")).sort()}async function ln(){await an()}function mn(n){const r=Object.keys(E).find(o=>o.endsWith(`/${n}.json`));return r?JSON.parse($(E[r],JSON.stringify(j(sn)),JSON.stringify(j(dn)),JSON.stringify(j(un)))):{ok:!1,error:`pozemok ${n} neexistuje`,warnings:[],site:null,rules:[]}}function hn(n){const r=JSON.parse(Q(JSON.stringify(n)));return r.ok&&n.roads&&(r.site.roads=n.roads),r}const kn=(n,r)=>JSON.parse(G(JSON.stringify(n),JSON.stringify(r))),vn=(n,r)=>JSON.parse(Y(n,r)),D=n=>self.postMessage(n),pn=()=>new Promise(n=>{const r=new MessageChannel;r.port1.onmessage=()=>{r.port1.close(),n()},r.port2.postMessage(0)});let m=null,P=!1,F=!1;async function S(){if(!P){P=!0;try{for(await ln();m;){const n=m;m=null;try{if(!F){const s=mn(cn()[0]);if(!s.ok)throw new Error(s.error);F=!0}const r=hn(n.raw);if(!r.ok)throw new Error(r.error);const o=kn(n.mix,n.types);if(!o.ok)throw new Error(o.error);let a=null,i=0;for(;;){const s=performance.now();let e;do{if(e=vn(2,12),!e.ok)throw new Error(e.error);e.variants&&(a={seq:n.seq,done:e.done,tried:e.tried,variants:e.variants,notes:e.notes})}while(!e.done&&performance.now()-s<14);if((e.done||a&&performance.now()-i>100)&&(D(a??{seq:n.seq,done:e.done,tried:e.tried}),a=null,i=performance.now()),e.done||(await pn(),m))break}}catch(r){D({seq:n.seq,done:!0,tried:0,variants:[],notes:[],error:r instanceof Error?r.message:String(r)})}}}finally{P=!1}m&&S()}}self.onmessage=n=>{m=n.data,S()};
+`;function Y(n,r){let o,i;try{let a,s,t,d;try{a=l(n,e.__wbindgen_malloc,e.__wbindgen_realloc),s=c,t=l(r,e.__wbindgen_malloc,e.__wbindgen_realloc),d=c}catch(m){throw t&&e.__wbindgen_free(t,d*1,1),a&&e.__wbindgen_free(a,s*1,1),m}const u=e.live_start(a,s,t,d);return o=u[0],i=u[1],_(u[0],u[1])}finally{e.__wbindgen_free(o,i,1)}}function $(n,r){let o,i;try{let a,s,t,d;try{a=l(n,e.__wbindgen_malloc,e.__wbindgen_realloc),s=c,t=l(r,e.__wbindgen_malloc,e.__wbindgen_realloc),d=c}catch(m){throw t&&e.__wbindgen_free(t,d*1,1),a&&e.__wbindgen_free(a,s*1,1),m}const u=e.live_start_sets(a,s,t,d);return o=u[0],i=u[1],_(u[0],u[1])}finally{e.__wbindgen_free(o,i,1)}}function Q(n,r){let o,i;try{const a=e.live_step(n,r);return o=a[0],i=a[1],_(a[0],a[1])}finally{e.__wbindgen_free(o,i,1)}}function X(n,r,o,i){let a,s;try{let t,d,u,m,f,w,b,x;try{t=l(n,e.__wbindgen_malloc,e.__wbindgen_realloc),d=c,u=l(r,e.__wbindgen_malloc,e.__wbindgen_realloc),m=c,f=l(o,e.__wbindgen_malloc,e.__wbindgen_realloc),w=c,b=l(i,e.__wbindgen_malloc,e.__wbindgen_realloc),x=c}catch(V){throw b&&e.__wbindgen_free(b,x*1,1),f&&e.__wbindgen_free(f,w*1,1),u&&e.__wbindgen_free(u,m*1,1),t&&e.__wbindgen_free(t,d*1,1),V}const y=e.load_project_layers(t,d,u,m,f,w,b,x);return a=y[0],s=y[1],_(y[0],y[1])}finally{e.__wbindgen_free(a,s,1)}}function nn(n){let r,o;try{const i=l(n,e.__wbindgen_malloc,e.__wbindgen_realloc),a=c,s=e.set_site(i,a);return r=s[0],o=s[1],_(s[0],s[1])}finally{e.__wbindgen_free(r,o,1)}}function rn(){return{__proto__:null,"./osnova_wasm_bg.js":{__proto__:null,__wbindgen_init_externref_table:function(){const r=e.__wbindgen_externrefs;r.set(0,void 0),r.set(1024,void 0),r.set(1025,null),r.set(1026,!0),r.set(1027,!1)}}}}function _(n,r){return n=n>>>0,tn(N().subarray(n,n+r))}let v=null;function N(){return(v===null||v.byteLength===0)&&(v=new Uint8Array(e.memory.buffer)),v}function l(n,r,o){if(o===void 0){const d=p.encode(n),u=r(d.length,1)>>>0;return N().subarray(u,u+d.length).set(d),c=d.length,u}let i=n.length,a=r(i,1)>>>0;const s=N();let t=0;for(;t<i;t++){const d=n.charCodeAt(t);if(d>127)break;s[a+t]=d}if(t!==i){t!==0&&(n=n.slice(t)),a=o(a,i,i=t+n.length*3,1)>>>0;const d=N().subarray(a+t,a+i),u=p.encodeInto(n,d);t+=u.written,a=o(a,i,t,1)>>>0}return c=t,a}let g=new TextDecoder("utf-8",{ignoreBOM:!0});g.decode();const en=2146435072;let z=0;function tn(n){return z+=n.length,z>=en&&(g=new TextDecoder("utf-8",{ignoreBOM:!0}),g.decode(),z=n.length),g.decode(n)}const p=new TextEncoder;"encodeInto"in p||(p.encodeInto=function(n,r){const o=p.encode(n);return r.set(o),{read:n.length,written:o.length}});let c=0,e;function an(n,r){return e=n.exports,v=null,e.__wbindgen_start(),e}async function on(n,r){if(typeof Response=="function"&&n instanceof Response){if(!n.ok)throw new Error(`failed to fetch Wasm: ${n.status} ${n.statusText} fetching '${n.url}'`);if(typeof WebAssembly.instantiateStreaming=="function")try{return await WebAssembly.instantiateStreaming(n,r)}catch(a){if(o(n.type)&&n.headers.get("Content-Type")!=="application/wasm")console.warn("`WebAssembly.instantiateStreaming` failed because your server does not serve Wasm with `application/wasm` MIME type. Falling back to `WebAssembly.instantiate` which is slower. Original error:\n",a);else throw a}const i=await n.arrayBuffer();return await WebAssembly.instantiate(i,r)}else{const i=await WebAssembly.instantiate(n,r);return i instanceof WebAssembly.Instance?{instance:i,module:n}:i}function o(i){switch(i){case"basic":case"cors":case"default":return!0}return!1}}let k;async function sn(n){return e!==void 0?e:(k===void 0&&(k=dn(n),k.catch(()=>{k=void 0})),k)}async function dn(n){n!==void 0&&(Object.getPrototypeOf(n)===Object.prototype?{module_or_path:n}=n:console.warn("using deprecated parameters for the initialization function; pass a single object instead")),n===void 0&&(n=new URL(""+new URL("osnova_wasm_bg-DDLDf6am.wasm",import.meta.url).href,import.meta.url));const r=rn();(typeof n=="string"||typeof Request=="function"&&n instanceof Request||typeof URL=="function"&&n instanceof URL)&&(n=fetch(n));const{instance:o,module:i}=await on(await n,r);return an(o)}const E=Object.assign({"../../data/sites/test_square.json":R}),un=Object.assign({"../../data/rules/ref/neufert/byvanie.toml":I,"../../data/rules/ref/neufert/denne_svetlo.toml":T,"../../data/rules/ref/neufert/doprava.toml":M,"../../data/rules/ref/neufert/exterier.toml":W,"../../data/rules/ref/neufert/kancelarie.toml":A,"../../data/rules/ref/neufert/konstrukcie.toml":Z,"../../data/rules/ref/neufert/obcianska_vybavenost.toml":C,"../../data/rules/ref/neufert/poziar.toml":H,"../../data/rules/ref/neufert/ubytovanie.toml":B,"../../data/rules/ref/neufert/zaklady.toml":L,"../../data/rules/ref/neufert/zasobovanie.toml":q}),cn=Object.assign({"../../data/rules/sk/bytovy_dom.toml":K,"../../data/rules/sk/doprava.toml":J,"../../data/rules/sk/odstupy.toml":U}),ln=Object.assign({"../../data/catalog/units/byty_v1.toml":G}),j=n=>Object.keys(n).sort().map(r=>n[r]);function mn(){return Object.keys(E).map(n=>n.split("/").pop().replace(".json","")).sort()}async function hn(){await sn()}function kn(n){const r=Object.keys(E).find(o=>o.endsWith(`/${n}.json`));return r?JSON.parse(X(E[r],JSON.stringify(j(un)),JSON.stringify(j(cn)),JSON.stringify(j(ln)))):{ok:!1,error:`pozemok ${n} neexistuje`,warnings:[],site:null,rules:[]}}function vn(n){const r=JSON.parse(nn(JSON.stringify(n)));return r.ok&&n.roads&&(r.site.roads=n.roads),r}const pn=(n,r,o=!1)=>JSON.parse((o?$:Y)(JSON.stringify(n),JSON.stringify(r))),D=(n,r)=>JSON.parse(Q(n,r)),F=n=>self.postMessage(n),_n=()=>new Promise(n=>{const r=new MessageChannel;r.port1.onmessage=()=>{r.port1.close(),n()},r.port2.postMessage(0)});let h=null,P=!1,O=!1;async function S(){if(!P){P=!0;try{for(await hn();h;){const n=h;h=null;try{if(!O){const s=kn(mn()[0]);if(!s.ok)throw new Error(s.error);O=!0}const r=vn(n.raw);if(!r.ok)throw new Error(r.error);const o=pn(n.mix,n.types,n.many);if(!o.ok)throw new Error(o.error);let i=!1,a=0;for(;;){const s=performance.now();let t;do{if(t=D(n.many?1:2,0),!t.ok)throw new Error(t.error);t.changed&&(i=!0)}while(!t.done&&performance.now()-s<14);if(t.done||i&&performance.now()-a>(n.many?300:100)){const{variants:d,notes:u}=D(0,12);F({seq:n.seq,done:t.done,tried:t.tried,variants:d,notes:u}),i=!1,a=performance.now()}if(t.done||(await _n(),h))break}}catch(r){F({seq:n.seq,done:!0,tried:0,variants:[],notes:[],error:r instanceof Error?r.message:String(r)})}}}finally{P=!1}h&&S()}}self.onmessage=n=>{h=n.data,S()};
