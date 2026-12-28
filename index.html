@@ -2,13 +2,14 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8"><title>Osnova</title><meta name="viewport" content="width=device-width, initial-scale=1">
-  <script type="module" crossorigin src="./assets/index-BLo1CdaW.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-1ilxVmpq.css">
+  <script type="module" crossorigin src="./assets/index-BiesZvJm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DH282fic.css">
 </head>
 <body>
 <header>
   <h1>Osnova</h1>
   <label>Pozemok <select id="site"></select></label>
+  <button id="real">Skutočná parcela</button>
   <button id="draw">Nakresliť nový</button>
   <label>Byty <select id="mix"></select></label>
   <div id="types" role="group" aria-label="Typy domov"></div>
@@ -27,6 +28,7 @@
     <div class="tools tl"><div class="seg" id="views"><button data-view="axo" class="on">Zhora</button><button data-view="walk">Z ulice</button></div><div class="seg" id="cuts"></div></div>
     <div class="tools bl sun"><label><output id="o-date"></output><input type="range" id="date" min="1" max="365" value="80" aria-label="Dátum"></label><label><output id="o-time"></output><input type="range" id="time" min="300" max="1260" step="5" value="870" aria-label="Hodina"></label></div>
   </section>
+  <section id="parcelmap" role="dialog" aria-label="Výber skutočnej parcely" hidden></section>
 </main>
 <aside id="panel"><div id="status"></div><div id="housebox"></div><div id="metrics"></div><div id="limits"></div><div id="details"></div></aside>
 <footer id="strip"><div id="stripinfo"></div><div id="options"></div></footer>
